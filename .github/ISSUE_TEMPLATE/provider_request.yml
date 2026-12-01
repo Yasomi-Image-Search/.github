@@ -1,0 +1,15 @@
+name: Provider request
+description: Request an authorized provider integration
+body:
+  - type: input
+    id: provider
+    attributes:
+      label: Provider and official API documentation URL
+    validations:
+      required: true
+  - type: textarea
+    id: terms
+    attributes:
+      label: Access, attribution, aggregation and caching restrictions
+    validations:
+      required: true

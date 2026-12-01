@@ -1,0 +1,7 @@
+name: Community resources
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  secrets:
+    uses: ./.github/workflows/secret-scan.yml
