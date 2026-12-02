@@ -1,10 +1,14 @@
 # Yasomi Image Search
 
+![Yasomi mark](yasomi-mark.svg)
+
 **One native workspace for image discovery. Black by default. Purple by design.**
 
 Yasomi is an open-source, privacy-oriented image discovery ecosystem. Basic searches run locally through a shared Rust engine, without a Yasomi account or a mandatory Yasomi server. Provider services still receive requests and enforce their own terms.
 
 Development is active. There is no verified production release yet. Do not treat planned integrations as available features.
+
+See the [verified development status](../DEVELOPMENT.md) for tested revisions, build evidence and remaining release work.
 
 | Repository | Purpose |
 | --- | --- |
