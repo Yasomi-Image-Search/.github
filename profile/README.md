@@ -17,6 +17,7 @@ See the [verified development status](../DEVELOPMENT.md) for tested revisions, b
 | [Desktop Dart](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Dart) | Flutter desktop alternative using the Rust engine |
 | [Mobile Dart](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Mobile-Dart) | Android client using Flutter and the Rust engine |
 | [Installer](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer) | Central packaging, integrity verification and distribution |
+| [Community](https://github.com/Yasomi-Image-Search/.github) | Development status, contribution guidelines and security reporting |
 
 ```mermaid
 flowchart TD

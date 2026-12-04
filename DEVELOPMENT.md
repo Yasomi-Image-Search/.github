@@ -1,16 +1,18 @@
 # Verified development status
 
-Checkpoint: 2026-12-02. This is development evidence, not a production release announcement. Client changes still under test are identified separately from pushed revisions.
+Checkpoint: 2026-12-04. This is development evidence, not a production release announcement. Client changes still under test or awaiting push approval are identified separately from pushed revisions.
 
 | Repository | Verified pushed revision | Evidence |
 | --- | --- | --- |
-| [Engine](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Engine) | `d7561931f0736651cb4838764574afa2b66a23c7` | 59 unit tests, one recorded-response test, strict Clippy; opt-in native search passed against eleven APIs in 6.90 seconds. New revision CI pending; predecessor `4f19411` passed Windows, Linux and secret scanning. |
-| [Desktop Rust](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Rust) | `38fe64cd13493868620ce45b4fa0099a454209af` | Windows/Linux CI passed. Real Openverse search, thumbnail/viewer, favorite, collection, permitted download, backup/merge and history workflow passed. Software and FemtoVG native renderer checks passed. |
-| [Installer](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer) | `8a1e0d2edf6d9dca8561940e2f4d07ae426ba818` | 18 Rust and 15 Python tests, strict Clippy, release build, real process lifecycle and owned shortcut tests. New CI pending. Signed update verification and unsigned ZIP/MSIX packaging implemented. |
-| [Desktop Dart](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Dart) | `90793532f6b4e07fd0d62f924cfbcbf8cd97b8c7` | Analyzer and 14 tests passed; real Windows native integration passed and release bundle rebuilt. Initial CI pending. |
-| [Mobile Dart](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Mobile-Dart) | `78b498d73a128aaf793bcfbaccd543ecc03c5469` | Analyzer and 14 tests passed; real Android API 35 emulator integration passed. Universal release APK and AAB builds active; initial CI pending. |
+| [Engine](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Engine) | `44cb54efb1a538d59bf00958c57534959c8e6e85` | Local 67 unit tests, one recorded-response test and strict Clippy passed; eleven live providers passed in 12.42 seconds. Predecessor `3a09aec` passed Windows/Linux/secret-scan CI and real Windows Credential Manager regression. New filters CI exposed a Rust 1.100 lint difference; correction under verification. |
+| [Desktop Rust](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Rust) | `407c9b81da9138f1792911847dd61793d420ea35` | Windows/Linux native, X11, headless Weston Wayland, presentation, audit and secret-scan CI all passed. Source grouping, ordering and cache controls included. |
+| [Installer](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer) | `a9e3bb814f6f0dfe8a60847f2436c2f33c0253b2` | Signed update core, verified offline installation and actual desktop install/launch/upgrade/tamper/uninstall tests. New package/font/path fixes remain local pending approval. |
+| [Desktop Dart](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Dart) | `b5b713c498fe446ae52e94d2baf2429830328be3` | Analyzer, 18 Dart and five Rust-wrapper tests passed; real Windows integration verified eleven native providers, reserved-address rejection and a temporary OS-vault round trip. Predecessor `54add99` passed Windows/Linux/secret-scan CI. |
+| [Mobile Dart](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Mobile-Dart) | `40f8ad53f1ebb9da72fc05bbcba94139876eed91` | Actual Android 35 emulator integration and temporary Keystore round trip passed. Universal APK/AAB contain all three required native ABIs; CI artifact builds passed before the emulator-path correction, whose rerun is active. |
 
-The Slint desktop's additional result grouping, ordering, source switching, cache controls and signed update integration are under further native verification. Flutter includes generated Rust bindings, local libraries, secure read-only accounts and bounded GIF/WebP codec tests; passing widget tests alone does not establish platform execution.
+The Slint desktop's local `99a4138` adds tested signed updates, account lifecycle guards, an older Linux build baseline, bundled OFL font and accessibility fixes. It passed 24 local tests plus actual Windows UI Automation activation and font-free software/FemtoVG checks, but its push approval remains pending. Installer local `85e51da` passed 18 standard Rust tests, both opt-in native/registry checks, 17 Python tests, strict Clippy and release rendering; its push approval remains pending too. Flutter local preference/history/grid/collection-cover changes and the shared filter controls are still being verified. Passing widget tests alone does not establish platform execution.
+
+Shared metadata filters preserve all duplicate sources and distinguish missing metadata, creation dates and publication dates. They do not advertise unsupported provider query parameters; client wiring must pass its own workflow tests before release.
 
 ## Providers and accounts
 
@@ -19,6 +21,8 @@ The eleven implemented search adapters are Openverse, NASA, Art Institute of Chi
 All 30 provider decisions have [official references and restrictions](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Engine/blob/main/docs/PROVIDER_TERMS.md). Provider cards do not imply native integration. Key-backed APIs remain disabled without authorized credentials and implemented policy compliance. Pexels and Unsplash remain browser-only because their current API rules restrict this use case. Tenor's API is discontinued. GIPHY and KLIPY are disabled; their ordering, delivery, attribution, caching and advertising restrictions must be met before enabling them.
 
 Pinterest has deterministic OAuth exchange/refresh, state/expiry/replay and account-isolation tests. No approved app or deployed HTTPS confidential exchange service is configured, so no successful live Pinterest login or write action is claimed. Secrets belong in the service environment or platform secure storage, never exported preferences.
+
+Private vulnerability reporting is enabled and was verified for all six repositories on 2026-12-04. Native refresh/disconnect coordination, separate incompatible client vault namespaces, decoded media budgets and cancellation are covered by implementation and regression tests; these do not constitute a complete independent security audit.
 
 ## Reproduce checks
 
