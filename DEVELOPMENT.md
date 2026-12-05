@@ -2,6 +2,8 @@
 
 Checkpoint: 2026-12-04. This is development evidence, not a production release announcement. Client changes still under test or awaiting push approval are identified separately from pushed revisions.
 
+Execution update, 2026-12-05: the owner requested hosted GitHub Actions for all subsequent builds, tests, graphical runs, packaging and benchmarks. Local work is limited to edits and lightweight Git/Actions coordination; the local emulator and idle Docker helper were stopped. The [completion ledger](REQUIREMENTS.md) preserves the remaining full scope and the evidence needed for the final audit.
+
 | Repository | Verified pushed revision | Evidence |
 | --- | --- | --- |
 | [Engine](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Engine) | `44cb54efb1a538d59bf00958c57534959c8e6e85` | Local 67 unit tests, one recorded-response test and strict Clippy passed; eleven live providers passed in 12.42 seconds. Predecessor `3a09aec` passed Windows/Linux/secret-scan CI and real Windows Credential Manager regression. New filters CI exposed a Rust 1.100 lint difference; correction under verification. |
