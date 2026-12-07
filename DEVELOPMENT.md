@@ -1,5 +1,23 @@
 # Verified development status
 
+## Current hosted-only checkpoint, 2026-12-07
+
+This section supersedes the older checkpoint below. Builds, formatters, tests, native GUI execution, packaging and measurements run on GitHub-hosted runners. The owner's PC is used only for source/document edits and lightweight Git/Actions coordination; it is not a self-hosted runner.
+
+The December 6 RustSec JSON advisories require `serde_json` 1.0.157 or later. Engine, native desktop, Installer and both Flutter Rust-wrapper lockfiles are being updated from Actions-generated source patches. Historical audit passes do not cover these advisories. Do not distribute or merge pending clients until their current-source platform, audit and secret-scan gates pass; no advisory is being ignored.
+
+| Component | Current main checkpoint | Current hosted work |
+| --- | --- | --- |
+| Engine | `f552cd32fd0f09a647b36b171979801476edfb05` | Public NAT64 address-policy regressions passed Windows/Linux in run 47547120979. Branch `fix/serde-json-advisories` applies the patched JSON lockfile and adds canonical filter-qualified source keys; full current-source checks are pending. |
+| Desktop Rust | `016977fcae3ac9288495c2720e9028fecfffa7a1` | Windows renderer, font, accessibility, filter and live workflow passed at this checkpoint. A Linux workflow exposed preference-hydration/download-path behavior. Startup gating, callback-safe state snapshots and patched dependencies are undergoing hosted runtime regression checks; they are not yet claimed green. |
+| Desktop Dart | `97954b6c9c805c58a8defa671f388e0efef1b9c4` | Feature checkpoint `c303eb5` passed hosted Windows/Linux functional gates and produced real screenshots and release-workflow measurements. PR 1 is held for patched dependencies and two source-filter corrections; passing that older run is not release approval. |
+| Mobile Dart | `9d321421e8fa73ce44dfd0d1d7e5971e596ce538` | Feature builds/analysis passed before an emulator DDS startup failure prevented app assertions. Hosted startup diagnostics, patched dependencies and renewed Android execution remain required. |
+| Installer | `7fe5dd72c8da6b863319ce487c011b197f69798d` | Hosted Windows native install/upgrade/self-uninstall and all five Linux formats have real lifecycle evidence for identified historical clients. Current client artifacts require renewed security gates and exact-source packaging; matched-runner Rust/Flutter measurements are being prepared. |
+
+Public cross-repository Actions artifacts were retrieved successfully using the job's scoped token. No broad personal OAuth credential was copied into CI. No production release has been published. Production signing/update trust and approved Pinterest credentials remain unavailable. Continue the [full completion ledger](REQUIREMENTS.md), including unrelated features that can be implemented without those credentials.
+
+## Historical checkpoint, 2026-12-04
+
 Checkpoint: 2026-12-04. This is development evidence, not a production release announcement. Client changes still under test or awaiting push approval are identified separately from pushed revisions.
 
 Execution update, 2026-12-05: the owner requested hosted GitHub Actions for all subsequent builds, tests, graphical runs, packaging and benchmarks. Local work is limited to edits and lightweight Git/Actions coordination; the local emulator and idle Docker helper were stopped. The [completion ledger](REQUIREMENTS.md) preserves the remaining full scope and the evidence needed for the final audit.
