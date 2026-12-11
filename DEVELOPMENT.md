@@ -1,6 +1,43 @@
 # Verified development status
 
-## Current hosted-only checkpoint, 2026-12-08
+## Current checkpoint, 2026-12-11
+
+Yasomi remains in active development. This is an evidence report, not a production release announcement. Builds, formatters, tests, native GUI execution, packaging and measurements run on GitHub-hosted runners. The owner's PC is used only for source/document edits and lightweight Git/Actions coordination.
+
+Only the exact revisions and gates below are verified. Default branches and feature checkpoints are distinguished deliberately; a later commit or an older artifact does not inherit these results. The [full requirement ledger](REQUIREMENTS.md) retains the original scope and open work.
+
+| Component | Verified main | Other verified or active work |
+| --- | --- | --- |
+| [Engine](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Engine) | [90681c3](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Engine/commit/90681c3527c982270c5d6ba9aed0256562ef2100), full [48635758691](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Engine/actions/runs/48635758691) | Windows/Linux/release/audit/secret and real OS-vault gates passed. Cancellation-owned search replacement and atomic collection writes are included. Serde/core/derive 1.0.230 was resolved on Actions with only the reviewed three package versions/checksums changed. The withdrawal of 1.0.229 concerned compiler-version metadata, not a reported vulnerability. |
+| [Desktop Rust](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Rust) | [366d422](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Rust/commit/366d422430a44b7e24ee27f05ec3878e8b263890), full [48638270656](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Rust/actions/runs/48638270656) | Engine906/Serde230, both operating systems, X11/Wayland, renderer/font, menus, full-screen close, library/search/clipboard and live workflow passed. Windows native popup activation used keys addressed only to its PID-verified menu, not an unavailable UIA MenuItem invocation. Preset reset/restore and extended robustness proofs are being completed separately. |
+| [Desktop Dart](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Dart) | Older `97954b6`; current feature integration is not merged | Feature [7af7518](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Dart/commit/7af75183396c61b0b500b20e1a9af236779a8cfb) passed full Windows/Linux [48632506533](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Dart/actions/runs/48632506533): native bridge/vault/clipboard readers, library safety, viewer/actions, local suggestions and live release workflow. This is an Engine9b/Serde229 functional checkpoint; the curated230 and remaining settings/download batch needs its own pass. |
+| [Mobile Dart](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Mobile-Dart) | Older `9d32142`; feature checkpoints are separate | [1254836](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Mobile-Dart/commit/1254836f872f22b9f0e22e3fa0d75e923561669a) passed full [48632522352](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Mobile-Dart/actions/runs/48632522352): universal/split APK/App Bundle and all three ABI checks, API35 emulator native catalog/Keystore/gallery/share and real permitted-download/duplicate/cancellation/persistence workflow. The curated230 batch is separate. ARM binary checks do not claim physical ARM runtime testing. |
+| [Installer](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer) | [c7f55c8](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer/commit/c7f55c816e74abe665325cea7170d1152816ce0a), full [48638396207](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer/actions/runs/48638396207) | Native Windows/Linux and standard-user/receipt protections passed. Central exact-release Android lifecycle [48638393938](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer/actions/runs/48638393938) proved foreground native catalog, settings persistence/restart, standard universal-to-x86_64-split upgrade and uninstall using ephemeral signed test copies. Unsigned originals stayed unchanged; no key or signed test copy was uploaded. Final-source packages, selected-source notice gates and Android Java/Kotlin inventory remain separate work. |
+
+Flutter desktop [PR1](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Dart/pull/1) remains open at exact `fc54636620d383dfebdcfbb9171ddb50796c95a3`, pending its explicit merge decision. That decision is not bypassed by pushing the same changes to main. Further tested features remain available on their source branches while integration is prepared.
+
+## Providers and accounts
+
+The eleven implemented native search adapters are Openverse, NASA, Art Institute of Chicago, Wikimedia Commons, Safebooru, Wallhaven, Internet Archive, the Met, Yande.re, Konachan and image posts on lemmy.world. At exact source `a9917b8`, all eleven passed the opt-in hosted public API check [48559336781](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Engine/actions/runs/48559336781) on 2026-12-10 in 26.28 seconds. That duration is a provider-liveness test, not a client benchmark. Safe-only is the default; unknown ratings are excluded and unrated archival services need the explicit unrated setting.
+
+All thirty provider decisions, official references and access limitations are in the [provider matrix](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Engine/blob/main/PROVIDERS.md). Cards and credential labels do not imply an implemented native adapter. Restricted integrations remain disabled or explicitly external-browser-only until their access and policy requirements are satisfied.
+
+Pinterest's optional confidential OAuth service and read-only account/lifecycle code have deterministic protocol/security tests, with real Windows/Linux vault and Android Keystore proofs. Approved-app live login, deployed production service, write-scope actions and production credentials are not claimed. Basic public searches require neither a Yasomi account nor that service.
+
+## Packaging, measurements and remaining work
+
+Final distribution belongs only in the Installer repository. Current artifacts are development candidates with exact source/checksum/signing evidence, not a production release. Production OS certificates and signed-update trust are not provisioned. The Android release-copy lifecycle is distinct from Debug integration tests and from the final curated230 package gate. ARM/AAB inventory checks are distinct from x86_64 runtime evidence.
+
+The matched Rust/Flutter comparison is pending final current-source producers. Both clients are aligning schema2 normalized-response and preview-byte measurements; legacy thumbnail fields measured different boundaries and must not be used for ratios. Native event-loop startup begins inside `app::run`, excludes OS loader time and does not measure first paint. Sampled CPU/working set, renderer, network/cache variability, screenshot waits and unavailable GPU measurements must remain explicit.
+
+Remaining available work includes full settings and atomic settings-growth preflight, truthful queue acknowledgement and provider-folder organization, extended browsing/offline/corrupt-data/low-memory coverage, final exact-source package/license/SBOM qualification and the eleven-category completion report. Android Java/Kotlin runtime inventory and full notices are being added; Cargo/native inventory and Flutter NOTICES.Z alone are not presented as complete APK dependency coverage.
+
+See each repository README for tested platform prerequisites and build/check commands. Public cross-repository artifacts are collected with scoped job access; no broad personal OAuth credential is copied into CI. No production release or unsupported provider success is promised.
+
+<details>
+<summary>Historical checkpoints before 2026-12-11</summary>
+
+## Historical hosted checkpoint, 2026-12-08
 
 This section supersedes the older checkpoint below. Builds, formatters, tests, native GUI execution, packaging and measurements run on GitHub-hosted runners. The owner's PC is used only for source/document edits and lightweight Git/Actions coordination; it is not a self-hosted runner.
 
@@ -93,3 +130,5 @@ The unsigned Installer tools archive at `8a1e0d2` is 13,506,722 bytes, SHA-256 `
 - Verify centralized artifact provenance, checksums and signed metadata before any production publication.
 
 The engine audit reports zero known vulnerabilities and three upstream maintenance warnings; the Installer reports zero vulnerabilities and seven maintenance warnings at this checkpoint. Audit success does not replace threat-model, FFI, decoding-budget or platform review. See each repository's security and verification documents for practical limitations.
+
+</details>

@@ -26,7 +26,13 @@ flowchart TD
   M[Flutter Android] --> F
   F --> E
   E --> P[Authorized provider APIs]
-  E --> L[Local SQLite and OS credential vault]
+  S --> L[Local libraries and platform secure stores]
+  D --> L
+  M --> L
+  S -. Optional Pinterest .-> A[Confidential OAuth service]
+  D -. Optional Pinterest .-> A
+  M -. Optional Pinterest .-> A
+  A --> O[Approved Pinterest OAuth and account API]
   I[Central installer] --> S
   I --> D
   I --> M
@@ -48,10 +54,10 @@ Read [CONTRIBUTING.md](../CONTRIBUTING.md), respect the [Code of Conduct](../COD
 
 ## Roadmap
 
-1. Establish tested engine contracts and public API integrations.
-2. Verify native Slint and Flutter client workflows and accessibility.
-3. Add approved account integrations and provider-specific capabilities.
-4. Validate centralized installation, upgrades, packaging and signed updates.
-5. Publish measured performance and reproducible platform artifacts.
+1. Finish remaining settings/download controls and their atomic persistence checks.
+2. Complete current-source accessibility, extended browsing and failure coverage.
+3. Qualify final centralized packages, complete dependency notices and matched performance measurements.
+4. Provision approved account integrations and production signing/update trust separately.
+5. Publish verified artifacts and the full completion evidence report.
 
 Project code is GPL-3.0-or-later. Slint is used under its GPLv3 option. Rust, Slint, Flutter, their dependencies, provider operators and original media creators make this project possible. Distribution must include applicable third-party license notices.
