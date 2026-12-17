@@ -1,6 +1,6 @@
 # Yasomi release qualification record
 
-The source-bound release candidates, combined Windows setup, and matched desktop comparison have passed the listed GitHub Actions checks. Flutter desktop main-branch integration remains open.
+The source-bound release candidates, combined Windows setup, and matched desktop comparison have passed the listed GitHub Actions checks. The verified Flutter desktop source is integrated into `main`.
 
 ## 1. Repositories and source revisions
 
@@ -9,17 +9,19 @@ The source-bound release candidates, combined Windows setup, and matched desktop
 | [Organization documentation](https://github.com/Yasomi-Image-Search/.github) | Qualification report checkpoint `75fcd20ff5ba47c47d51132a7617d6d98d2c9df8` | On main. [Community resource checks](https://github.com/Yasomi-Image-Search/.github/actions/runs/50089642225) passed. |
 | [Shared Rust engine](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Engine) | Program `a22a441418cd8b27371f9e2d1c976ee7eb963c04`, documentation main `c7240017974c526c2204cfd4d015f3a7e6055f09` | [Windows and Linux qualification](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Engine/actions/runs/49542362814) and [documentation checks](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Engine/actions/runs/50034651895) passed. |
 | [Rust desktop](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Rust) | `b816a85aab4b32b88e4aa7bedc1a8adaead89fd1` | On main. [Windows and Linux qualification](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Rust/actions/runs/49866311775) passed. |
-| [Flutter desktop](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Dart) | `2677e96c39d7a37ec1ba75eeb5a708cd499c0a25` | Candidate branch. [Windows and Linux build qualification](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Dart/actions/runs/50030986161) and [painted GIF and storage recovery proof](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Dart/actions/runs/50030986004) passed. |
+| [Flutter desktop](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Dart) | Main `fcd70e895382317e8913017d827ad1af4c791601`, with the same file contents as release producer `2677e96c39d7a37ec1ba75eeb5a708cd499c0a25` | [Windows and Linux build qualification](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Dart/actions/runs/50030986161) and [painted GIF and storage recovery proof](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Dart/actions/runs/50030986004) passed on the release producer. |
 | [Flutter Android](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Mobile-Dart) | `de2abdbfc2f39f4721de026a23eecc54c95cb6a3` | On main. [Android builds and API 35 integration](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Mobile-Dart/actions/runs/49931303146) passed. |
 | [Central installer](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer) | `00b3b8789cffa65391047d6c0a5b0e9652d15584` | On main after [Windows and Linux checks](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer/actions/runs/50089908573) and [combined real-payload qualification](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer/actions/runs/50089985953). The per-edition desktop and Android package jobs use the independently qualified `ed2a4c4` and `0ffbf17` sources respectively. |
 
-Flutter desktop's [metadata filters and hosted native workflow changes](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Dart/pull/1) remain open at `fc54636620d383dfebdcfbb9171ddb50796c95a3`. The current qualification branch has its own checks and does not change that pull request.
+Flutter desktop's [metadata filters and hosted native workflow changes](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Dart/pull/1) merged at `f7c1527dbbec25f712ccc1ed05b431f046b01e97`. The subsequent integration commit on `main` has the same Git tree as the verified producer. Package provenance below refers to the original build and its source commit.
+
+GitHub Actions runs on the Flutter desktop integration commit cover [Windows and Linux builds](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Dart/actions/runs/50151284664), the [Linux release paint and recovery test](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Dart/actions/runs/50151284471), the [Engine source pin](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Dart/actions/runs/50151284019), and [branding reproduction](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Dart/actions/runs/50151283747).
 
 ## 2. Implemented functionality
 
 The native Rust and Slint desktop app and both Flutter clients use the same Rust engine. They provide single-provider and progressive Hybrid Search, metadata filters, independent provider retry, source groups, a media viewer, permission-aware downloads, favorites and collections, settings, and local history with a private mode. Home remains the initial screen, with optional provider remembrance. The Windows setup GUI uses Rust and Slint.
 
-The Flutter similarity control compares samples from already decoded eligible thumbnails. The Engine applies licensing and provider restrictions and keeps source credits in the grouped result. Recorded matching, different-color and excluded-provider cases passed on the [Flutter desktop matching source](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Dart/actions/runs/49930127782) and the Android qualification above. The new combined desktop source still requires its own checks.
+The Flutter similarity control compares samples from already decoded eligible thumbnails. The Engine applies licensing and provider restrictions and keeps source credits in the grouped result. Recorded matching, different-color and excluded-provider cases passed on the [Flutter desktop matching source](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Dart/actions/runs/49930127782) and the Android qualification above. The combined desktop source passed the application workflow and the separate hosted paint and storage checks.
 
 ## 3. Working providers
 
@@ -94,7 +96,7 @@ The shared engine enforces public HTTPS address and redirect checks, provider-sp
 
 ## 10. Remaining limitations
 
-Flutter desktop main-branch integration is pending its specific permission. A publisher-trusted release needs production signing and publisher trust. Approved live OAuth access, physical Android ARM verification, and physical GPU performance measurements remain unavailable in the recorded environment.
+A publisher-trusted release needs production signing and publisher trust. Approved live OAuth access, physical Android ARM verification, and physical GPU performance measurements remain unavailable in the recorded environment.
 
 ## 11. Build, launch and release
 
@@ -104,7 +106,7 @@ Use the checked-in commands from the platform README. This project’s builds, t
 | --- | --- |
 | Shared Rust engine and CLI | [Locked Rust and CLI commands](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Engine#build-and-test) |
 | Native desktop | [Rust and Slint build and launch](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Rust#build-and-launch) |
-| Flutter desktop | [Locked Flutter build and native tests](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Dart/tree/feat/final-desktop-qualification#build) |
+| Flutter desktop | [Locked Flutter build and native tests](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Dart#build) |
 | Flutter Android | [APK, App Bundle and emulator checks](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Mobile-Dart#build-and-verification) |
 | Installer and release orchestration | [Installer build and launch](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer#build-and-launch) · [Hosted packaging commands and required evidence](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer/blob/main/docs/FINAL-QUALIFICATION.md) |
 
