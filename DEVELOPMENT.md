@@ -1,6 +1,12 @@
 # Verified development status
 
-## Current checkpoint, 2026-12-16
+## Current checkpoint, 2026-12-17
+
+The shared Engine and all three client release builds have passed hosted qualification. The eleven public adapters passed a fresh live check on the Engine revision pinned by those clients. The centralized Windows candidates for both individual desktop editions, their five Linux formats each, and the Android candidates passed their corresponding hosted package and lifecycle checks.
+
+The [release qualification record](RELEASE-QUALIFICATION.md) links the exact revisions, packages, test evidence, paired Windows measurements, and build instructions. The combined Windows setup is tracked separately. Flutter desktop's current release candidate is tested on its qualification branch. Its open pull request still needs the main-branch integration decision. Production signing and approved live Pinterest credentials remain unavailable.
+
+## Earlier checkpoint, 2026-12-16
 
 The goal remains active. All builds, SDKs, tests, graphical execution, packaging and measurements run on GitHub Actions. Final application packages, matched measurements and the completion report are still pending; earlier packages do not establish final-source qualification.
 

@@ -9,6 +9,7 @@ Yasomi is an open-source, privacy-oriented image discovery ecosystem. Basic sear
 Development is active. There is no verified production release yet. Do not treat planned integrations as available features.
 
 See the [verified development status](../DEVELOPMENT.md) for tested revisions, build evidence and remaining release work.
+The [release qualification record](../RELEASE-QUALIFICATION.md) links current GitHub Actions candidates, lifecycle evidence and measured results.
 
 | Repository | Purpose |
 | --- | --- |
