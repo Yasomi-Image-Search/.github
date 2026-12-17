@@ -8,7 +8,7 @@ Since 2026-12-05, this development run uses hosted GitHub Actions for builds, te
 
 The [release qualification record](RELEASE-QUALIFICATION.md) lists the exact passed builds, package locations and runtime evidence. It supersedes the older pending build states below. The Engine's eleven live adapters passed at the final client pin. Native Windows/Linux, Flutter Windows/Linux, and Android passed their complete source workflows. The hosted Flutter desktop paint test saw both GIF fixture frames and successful preference recovery, while the actual released grid completed all 360 viewport changes within its documented lease and memory limits.
 
-Central packaging passed the real single-edition Windows graphical lifecycle and signed test-copy MSIX installation/removal for both editions, all five Linux formats for both desktops, and the real Android release APK lifecycle. The paired desktop workflow also completed on one runner with the same Engine revision. The all-edition Windows setup still needs its separate real installation qualification. Flutter desktop's final integration into main remains held pending its specific permission.
+Central packaging passed the real single-edition Windows graphical lifecycle and signed test-copy MSIX installation/removal for both editions, all five Linux formats for both desktops, and the real Android release APK lifecycle. The paired desktop workflow completed on one runner with the same Engine revision. The combined Windows setup independently installed, launched, upgraded and uninstalled both real applications while preserving preferences through rejected operations. Flutter desktop's final integration into main remains held pending its specific permission.
 
 ## Earlier reconciliation, 2026-12-16
 

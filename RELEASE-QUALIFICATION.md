@@ -1,17 +1,17 @@
 # Yasomi release qualification record
 
-The project is in final verification. The results here are tied to the listed sources and GitHub Actions runs. The combined Windows setup and Flutter desktop main-branch integration remain open.
+The source-bound release candidates, combined Windows setup, and matched desktop comparison have passed the listed GitHub Actions checks. Flutter desktop main-branch integration remains open.
 
 ## 1. Repositories and source revisions
 
 | Repository | Source under qualification | Status |
 | --- | --- | --- |
-| [Organization documentation](https://github.com/Yasomi-Image-Search/.github) | `a8c6784271c3a7bb50a02bac9cefd95a591d694a` | On main. [Community resource checks](https://github.com/Yasomi-Image-Search/.github/actions/runs/49868925689) passed. |
+| [Organization documentation](https://github.com/Yasomi-Image-Search/.github) | Qualification report checkpoint `75fcd20ff5ba47c47d51132a7617d6d98d2c9df8` | On main. [Community resource checks](https://github.com/Yasomi-Image-Search/.github/actions/runs/50089642225) passed. |
 | [Shared Rust engine](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Engine) | Program `a22a441418cd8b27371f9e2d1c976ee7eb963c04`, documentation main `c7240017974c526c2204cfd4d015f3a7e6055f09` | [Windows and Linux qualification](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Engine/actions/runs/49542362814) and [documentation checks](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Engine/actions/runs/50034651895) passed. |
 | [Rust desktop](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Rust) | `b816a85aab4b32b88e4aa7bedc1a8adaead89fd1` | On main. [Windows and Linux qualification](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Rust/actions/runs/49866311775) passed. |
 | [Flutter desktop](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Dart) | `2677e96c39d7a37ec1ba75eeb5a708cd499c0a25` | Candidate branch. [Windows and Linux build qualification](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Dart/actions/runs/50030986161) and [painted GIF and storage recovery proof](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Dart/actions/runs/50030986004) passed. |
 | [Flutter Android](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Mobile-Dart) | `de2abdbfc2f39f4721de026a23eecc54c95cb6a3` | On main. [Android builds and API 35 integration](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Mobile-Dart/actions/runs/49931303146) passed. |
-| [Central installer](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer) | `5c684d0d9f85a493812e6d771db67b9794decfde` | On main after [Windows and Linux checks](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer/actions/runs/50034982419). The per-edition desktop and Android package jobs use the independently qualified `ed2a4c4` and `0ffbf17` sources respectively. |
+| [Central installer](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer) | `00b3b8789cffa65391047d6c0a5b0e9652d15584` | On main after [Windows and Linux checks](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer/actions/runs/50089908573) and [combined real-payload qualification](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer/actions/runs/50089985953). The per-edition desktop and Android package jobs use the independently qualified `ed2a4c4` and `0ffbf17` sources respectively. |
 
 Flutter desktop's [metadata filters and hosted native workflow changes](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Dart/pull/1) remain open at `fc54636620d383dfebdcfbb9171ddb50796c95a3`. The current qualification branch has its own checks and does not change that pull request.
 
@@ -49,7 +49,7 @@ The Rust desktop producer emitted verified Windows x64 and Linux x64 binaries. T
 | Flutter Android | Package and OS lifecycle passed. [Unsigned APK and App Bundle artifacts](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer/actions/runs/50031997697#artifacts). Both [original attempts](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer/actions/runs/50030803879) received upstream HTTP 429 before license verification. |
 | Flutter desktop for Windows | [Unsigned portable candidate](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer/actions/runs/50034739017/artifacts/17106299784) and [unsigned MSIX](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer/actions/runs/50034739017/artifacts/17107684514). Package and lifecycle checks passed. |
 | Flutter desktop for Linux | AppImage, DEB, RPM, Arch and Flatpak lifecycle checks passed. [Linux package artifacts and provenance](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer/actions/runs/50034744334#artifacts). |
-| Combined Windows setup with both real editions | Both input packages passed. The [first combined run](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer/actions/runs/50088762888) stopped before installation when the extracted package differed from its manifest. |
+| Combined Windows setup with both real editions | [Combined setup and portable bundle](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer/actions/runs/50089985953/artifacts/17133628131). The real two-edition lifecycle passed. |
 
 The Android release check bound 103 selected Gradle runtime components and all five package files with zero unresolved components. The exact universal APK and x86_64 split passed standard OS install, restart, upgrade with preferences preserved, and uninstall on an x86_64 emulator using temporary test-signed copies. Original APK bodies and hashes stayed unchanged. The Android App Bundle and both ARM APKs have archive and signing evidence. [Android package and lifecycle evidence](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer/actions/runs/50031997697#artifacts)
 
@@ -66,6 +66,8 @@ Each Linux package run carried its reviewed producer and the same Engine pin thr
 The native Windows graphical setup confirmed that rejected signatures, altered payload bytes, and blocked activation preserve the existing real installation. It also checked preferences, uninstall and deletion of the runner-only signing key. The original and restored unsigned setup executables matched by SHA-256. The package check retained complete selected notices for 353 client dependencies and 322 Installer GUI dependencies. Windows also installed and removed a temporary test-signed copy of the MSIX. [Real Windows setup evidence](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer/actions/runs/50030591867/artifacts/17106101803) · [Package hash and notice evidence](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer/actions/runs/50030591867/artifacts/17105917865)
 
 The Flutter Windows real-payload setup repeated the same success, preservation and removal checks. Its separate selected records cover 165 client dependencies and 322 Installer GUI dependencies, with complete notices and zero unresolved records in each graph. [Real Flutter Windows setup evidence](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer/actions/runs/50034739017/artifacts/17107897742) · [Flutter package hash and notice evidence](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer/actions/runs/50034739017/artifacts/17108410537)
+
+The combined setup selected both real editions and passed installation, upgrade, failure preservation, and uninstall in 57.02 seconds. Both applications launched from the owned installed paths after install and upgrade. The installer reported each QA package version without manual detection. It restored the unsigned setup to its original hash and removed its temporary key. The first combined run found that the artifact service had omitted a hidden notice file from each expanded directory. The corrected collector verified the two original portable ZIP hashes, checked every manifest path, size and digest, and retained the complete files in the new bundle. The combined artifact archive SHA-256 is `a22943089d4ab8ee4671b04c420b1b2216f5918b257c1b08e25ef8b068f4a5db`. Hosted screenshots show both edition switches, the installed version and success status. The capture method obscures the bottom update row. [Combined GUI evidence](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer/actions/runs/50089985953/artifacts/17132563752) · [First combined attempt](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer/actions/runs/50088762888)
 
 ## 8. Performance measurements
 
@@ -92,7 +94,7 @@ The shared engine enforces public HTTPS address and redirect checks, provider-sp
 
 ## 10. Remaining limitations
 
-The current gates are Flutter desktop branch integration and the Windows package that offers both editions together. A publisher-trusted release needs production signing and publisher trust. Approved live OAuth access, physical Android ARM verification, and physical GPU performance measurements remain unavailable in the recorded environment.
+Flutter desktop main-branch integration is pending its specific permission. A publisher-trusted release needs production signing and publisher trust. Approved live OAuth access, physical Android ARM verification, and physical GPU performance measurements remain unavailable in the recorded environment.
 
 ## 11. Build, launch and release
 
@@ -105,3 +107,23 @@ Use the checked-in commands from the platform README. This project’s builds, t
 | Flutter desktop | [Locked Flutter build and native tests](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Desktop-Dart/tree/feat/final-desktop-qualification#build) |
 | Flutter Android | [APK, App Bundle and emulator checks](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Mobile-Dart#build-and-verification) |
 | Installer and release orchestration | [Installer build and launch](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer#build-and-launch) · [Hosted packaging commands and required evidence](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer/blob/main/docs/FINAL-QUALIFICATION.md) |
+
+These are the exact inputs used for the five successful per-platform packaging runs. For each row, pass the edition, platform, architecture, producer run, client commit and artifact name to `package.yml). The version is `0.1.0` and every row uses Engine `a22a441418cd8b27371f9e2d1c976ee7eb963c04`.
+
+| Edition and platform | Workflow ref at dispatch | Architecture | Producer run | Source commit | Intermediate artifact |
+| --- | --- | --- | --- | --- | --- |
+| `rust` Windows | `actions-package-qa` binds to `ed2a4c4` | `x86_64` | `49866311775` | `b816a85aab4b32b88e4aa7bedc1a8adaead89fd1` | `native-desktop-Windows` |
+| `rust` Linux | `actions-package-qa` binds to `ed2a4c4` | `x86_64` | `49866311775` | `b816a85aab4b32b88e4aa7bedc1a8adaead89fd1` | `native-desktop-Linux` |
+| `flutter` Windows | `actions-package-qa` at `ed2a4c4` | `x86_64` | `50030986161` | `2677e96c39d7a37ec1ba75eeb5a708cd499c0a25` | `desktop-flutter-Windows-unsigned-intermediate` |
+| `flutter` Linux | `actions-package-qa` at `ed2a4c4` | `x86_64` | `50030986161` | `2677e96c39d7a37ec1ba75eeb5a708cd499c0a25` | `desktop-flutter-Linux-unsigned-intermediate` |
+| `mobile` Android | `fix/retain-exact-maven-parent` at `0ffbf17` | `aarch64` | `49931303146` | `de2abdbfc2f39f4721de026a23eecc54c95cb6a3` | `android-flutter-unsigned-intermediate` |
+
+For example, the Flutter Windows dispatch reproduces its qualification inputs:
+
+```powershell
+gh workflow run package.yml --repo Yasomi-Image-Search/Yasomi-Image-Search-Installer --ref actions-package-qa -f edition=flutter -f platform=windows -f architecture=x86_64 -f version=0.1.0 -f run_id=50030986161 -f commit=2677e96c39d7a37ec1ba75eeb5a708cd499c0a25 -f artifact=desktop-flutter-Windows-unsigned-intermediate -f engine_commit=a22a441418cd8b27371f9e2d1c976ee7eb963c04
+```
+
+The native package jobs were originally dispatched from Installer main while it pointed to `ed2a4c4`. Its retained `actions-package-qa` branch resolves to the same workflow source. For each new dispatch, confirm the listed ref still resolves to the recorded full Installer commit from section 1 or the cited completed run. Release checks use GitHub Actions artifacts. Publisher-trusted distribution requires the separate signing and verification steps in the Installer README.
+
+The successful combined Windows run consumed central Windows runs `50030591867` for Rust and `50034739017` for Flutter. It used the corresponding client revisions from the table, shared package Installer commit `ed2a4c4d6b22867dc347a8507ff1023700a44a99`, and combined workflow source `00b3b8789cffa65391047d6c0a5b0e9652d15584`. [Combined dispatch command and input names](https://github.com/Yasomi-Image-Search/Yasomi-Image-Search-Installer/blob/main/docs/FINAL-QUALIFICATION.md)

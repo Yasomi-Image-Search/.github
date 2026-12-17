@@ -4,7 +4,7 @@
 
 The shared Engine and all three client release builds have passed hosted qualification. The eleven public adapters passed a fresh live check on the Engine revision pinned by those clients. The centralized Windows candidates for both individual desktop editions, their five Linux formats each, and the Android candidates passed their corresponding hosted package and lifecycle checks.
 
-The [release qualification record](RELEASE-QUALIFICATION.md) links the exact revisions, packages, test evidence, paired Windows measurements, and build instructions. The combined Windows setup is tracked separately. Flutter desktop's current release candidate is tested on its qualification branch. Its open pull request still needs the main-branch integration decision. Production signing and approved live Pinterest credentials remain unavailable.
+The [release qualification record](RELEASE-QUALIFICATION.md) links the exact revisions, packages, test evidence, paired Windows measurements, and build instructions. The combined Windows setup passed real installation, launch, upgrade, rejection and removal with both editions. Flutter desktop's current release candidate is tested on its qualification branch. Its open pull request still needs the main-branch integration decision. Production signing and approved live Pinterest credentials remain unavailable.
 
 ## Earlier checkpoint, 2026-12-16
 
